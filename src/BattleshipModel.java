@@ -156,4 +156,20 @@ public class BattleshipModel {
     public int getGridHeight() {
         return gridHeight;
     }
+
+    public int getMissCounter() {
+        return missCounter;
+    }
+
+    public int getStrikeCounter() {
+        return strikeCounter;
+    }
+
+    public int getTotalMissCounter() {
+        return totalMissCounter;
+    }
+
+    public int getTotalHitCounter() {
+        return totalHitCounter;
+    }
 }

@@ -25,6 +25,7 @@ public class BattleshipController {
 
     private void handleBattleshipButtonClick(BattleshipButton button, int x, int y) {
         Ship ship = model.attemptHit(x,y);
+        view.updateStats(model.getMissCounter(), model.getStrikeCounter(), model.getTotalMissCounter(), model.getTotalHitCounter());
         if (ship == null) {
             button.setDisplayStyle("MISS");
         } else {
