@@ -1,8 +1,11 @@
+import java.util.Random;
+
 public class BattleshipModel {
     private int gridWidth = 10;
     private int gridHeight = 10;
     private final Ship[][] shipGrid = new Ship[gridWidth][gridHeight];
     private final CellState[][] playerGrid = new CellState[gridWidth][gridHeight];
+    private final int[] shipSizes = {2, 3, 3, 4, 5};
 
     private int missCounter = 0;
     private int strikeCounter = 0;
@@ -10,6 +13,14 @@ public class BattleshipModel {
     private int totalHitCounter = 0;
 
     private int sunkShips = 0;
+
+    private final Ship[] ships = {
+            new Ship("Five Battleship", 5),
+            new Ship("Four Battleship", 4),
+            new Ship("Three Battleship", 3),
+            new Ship("Three Battleship", 3),
+            new Ship("Two Battleship", 2),
+    };
 
     BattleshipModel() {
         reset();
@@ -26,7 +37,6 @@ public class BattleshipModel {
         MISS,
         HIT
     }
-
 
     /**
      * @return the hit ship at that coordinate or null
@@ -82,6 +92,61 @@ public class BattleshipModel {
 
         //reset sunkShips
         sunkShips = 0;
+
+        //place ships
+        placeShips();
+    }
+
+    private void placeShips() {
+        Random rand = new Random();
+
+        //simple random placement of ships, with infinite loop safeguards
+        //the likelihood that the loop doesn't find a valid placement if it exists
+        //is astronomically low, effectively 0%
+        //Almost all placements take less than 3 iterations
+        for(Ship ship: ships) {
+            for(int i = 0; i < 10000; i++) {
+                int direction = rand.nextInt(0, 2);
+                int dX = (direction == 0) ? 1 : 0;
+                int dY = (direction == 1) ? 1 : 0;
+
+                int x = rand.nextInt(0, gridWidth - (ship.getLength() * dX));
+                int y = rand.nextInt(0, gridHeight - (ship.getLength() * dY));
+
+                int posX = x;
+                int posY = y;
+                boolean failedPlacement = false;
+
+                //check if all spots are free
+                for(int j = 0; j < ship.getLength(); j++) {
+                    if (posX < 0 || posX >= gridWidth || posY < 0 || posY >= gridHeight || shipGrid[posX][posY] != null) {
+                        failedPlacement = true;
+                        break;
+                    } else {
+                        posX += dX;
+                        posY += dY;
+                    }
+                }
+                if (failedPlacement) continue;
+
+                //finally actually place the ship
+                posX = x;
+                posY = y;
+
+                for(int j = 0; j < ship.getLength(); j++) {
+                    shipGrid[posX][posY] = ship;
+                    posX += dX;
+                    posY += dY;
+                }
+
+                if (i == 9999) {
+                    //this should never trigger
+                    System.out.println("Woah! Something went wrong. Probably, the board is too small to fit all ships.");
+                    System.out.println("You cannot win this game. Try again or change the board size in the model.");
+                }
+                break;
+            }
+        }
     }
 
     public int getGridWidth() {

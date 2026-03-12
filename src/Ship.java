@@ -1,6 +1,6 @@
 public class Ship {
-    private String name;
-    private int length;
+    private final String name;
+    private final int length;
     private int hits = 0;
 
     public Ship(String name, int length) {
@@ -10,4 +10,12 @@ public class Ship {
 
     public void recordHit() { hits++; }
     public boolean isSunk() { return hits >= length; }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getLength() {
+        return length;
+    }
 }
