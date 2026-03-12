@@ -2,10 +2,24 @@ import javax.swing.*;
 import java.awt.*;
 
 public class BattleshipView extends JFrame {
+    private int gridWidth = 10;
+    private int gridHeight = 10;
+
+    BattleshipGrid grid;
+
+    BattleshipView(int width, int height) {
+        this.gridWidth = width;
+        this.gridHeight = height;
+
+        setupGUI();
+    }
 
     BattleshipView() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setupGUI();
+    }
 
+    private void setupGUI() {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         adjustSelf();
         createGUI();
     }
@@ -23,6 +37,21 @@ public class BattleshipView extends JFrame {
     }
 
     private void createGUI() {
+        JPanel main = new JPanel(new BorderLayout());
 
+        JLabel title = new JLabel("Battleship");
+        title.setFont(new Font("Roboto", Font.PLAIN, 20));
+        title.setPreferredSize(new Dimension(Short.MAX_VALUE, 70));
+        title.setHorizontalAlignment(SwingConstants.CENTER);
+
+        grid = new BattleshipGrid(gridWidth, gridHeight);
+
+        add(main);
+        main.add(title, BorderLayout.NORTH);
+        main.add(grid, BorderLayout.CENTER);
+    }
+
+    public BattleshipGrid getGrid() {
+        return grid;
     }
 }
