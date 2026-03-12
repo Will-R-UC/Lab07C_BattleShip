@@ -26,6 +26,8 @@ public class BattleshipButton extends JButton {
             case "FREE" -> {
                 setText("🌊");
                 setOpaque(false);
+                setBackground(Color.WHITE);
+                setEnabled(true);
             }
         }
     }

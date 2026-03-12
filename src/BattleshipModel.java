@@ -12,7 +12,7 @@ public class BattleshipModel {
     private int totalMissCounter = 0;
     private int totalHitCounter = 0;
 
-    private int sunkShips = 0;
+    private int sunkShipsCounter = 0;
 
     private final Ship[] ships = {
             new Ship("Five Battleship", 5),
@@ -47,7 +47,7 @@ public class BattleshipModel {
         if(returnShip != null) {
             returnShip.recordHit();
             if (returnShip.isSunk()) {
-                sunkShips++;
+                sunkShipsCounter++;
             }
             //todo: handle win of game!!
             updateStats(CellState.HIT);
@@ -90,8 +90,13 @@ public class BattleshipModel {
         totalMissCounter = 0;
         totalHitCounter = 0;
 
-        //reset sunkShips
-        sunkShips = 0;
+        //reset sunkShipsCounter
+        sunkShipsCounter = 0;
+
+        //reset ships
+        for (Ship ship : ships) {
+            ship.reset();
+        }
 
         //place ships
         placeShips();
@@ -171,5 +176,9 @@ public class BattleshipModel {
 
     public int getTotalHitCounter() {
         return totalHitCounter;
+    }
+
+    public boolean allShipsSunk() {
+        return sunkShipsCounter == ships.length;
     }
 }

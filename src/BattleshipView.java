@@ -84,6 +84,11 @@ public class BattleshipView extends JFrame {
         this.totalHitLabel.setText("Total Hits: " + totalHits);
     }
 
+    public void reset() {
+        updateStats(0,0,0,0);
+        grid.reset();
+    }
+
     public BattleshipGrid getGrid() {
         return grid;
     }

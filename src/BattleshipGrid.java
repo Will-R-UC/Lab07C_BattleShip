@@ -26,4 +26,13 @@ public class BattleshipGrid extends JPanel {
     public BattleshipButton getBattleshipButtonAt(int x, int y) {
         return allButtons[x][y];
     }
+
+    public void reset() {
+        for (int x = 0; x < gridWidth; x++) {
+            for (int y = 0; y < gridHeight; y++) {
+                BattleshipButton button = allButtons[x][y];
+                button.setDisplayStyle("FREE");
+            }
+        }
+    }
 }

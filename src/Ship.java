@@ -18,4 +18,8 @@ public class Ship {
     public int getLength() {
         return length;
     }
+
+    public void reset() {
+        hits = 0;
+    }
 }

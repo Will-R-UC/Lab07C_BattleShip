@@ -1,3 +1,5 @@
+import javax.swing.*;
+
 public class BattleshipController {
     private final BattleshipModel model;
     private final BattleshipView view;
@@ -31,10 +33,23 @@ public class BattleshipController {
         } else {
             button.setDisplayStyle("HIT");
             if (ship.isSunk()) {
-                //todo: display popup for sunk ship
+                JOptionPane.showMessageDialog(null, "You sunk a " + ship.getName() + "!");
             }
-            //todo: display popup for game win
+
+            if (model.allShipsSunk()) {
+                int answer = JOptionPane.showConfirmDialog(null, "You Won! Play Another Game of Battleship?", "Play Again?", JOptionPane.YES_NO_OPTION);
+                if(answer == JOptionPane.YES_OPTION) {
+                    reset();
+                } else {
+                    System.exit(0);
+                }
+            }
             //todo: display popup for game loss
         }
+    }
+
+    public void reset() {
+        model.reset();
+        view.reset();
     }
 }
