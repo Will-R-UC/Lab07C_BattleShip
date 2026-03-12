@@ -42,6 +42,8 @@ public class BattleshipModel {
      * @return the hit ship at that coordinate or null
      **/
     public Ship attemptHit(int x, int y) {
+        if (allShipsSunk()) return null;
+
         Ship returnShip = shipGrid[x][y];
 
         if(returnShip != null) {
@@ -49,12 +51,10 @@ public class BattleshipModel {
             if (returnShip.isSunk()) {
                 sunkShipsCounter++;
             }
-            //todo: handle win of game!!
             updateStats(CellState.HIT);
             return returnShip;
         } else {
             updateStats(CellState.MISS);
-            //todo: handle loss of game!!
             return null;
         }
     }

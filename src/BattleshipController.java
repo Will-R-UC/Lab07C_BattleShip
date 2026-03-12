@@ -23,9 +23,25 @@ public class BattleshipController {
                 });
             }
         }
+
+        view.getPlayAgainButton().addActionListener(e -> {
+            int answer = JOptionPane.showConfirmDialog(null, "Play Another Game of Battleship? (Progress on the current game will not be saved)", "Play Again?", JOptionPane.OK_CANCEL_OPTION);
+            if (answer == JOptionPane.OK_OPTION) {
+                reset();
+            }
+        });
+
+        view.getQuitButton().addActionListener(e -> {
+            int answer = JOptionPane.showConfirmDialog(null, "Quit Battleship? (Progress on the current game will not be saved)", "Quit?", JOptionPane.OK_CANCEL_OPTION);
+            if (answer == JOptionPane.OK_OPTION) {
+                System.exit(0);
+            }
+        });
     }
 
     private void handleBattleshipButtonClick(BattleshipButton button, int x, int y) {
+        if (model.allShipsSunk()) return; //not needed, but a useful safeguard for any future updates to the game
+
         Ship ship = model.attemptHit(x,y);
         view.updateStats(model.getMissCounter(), model.getStrikeCounter(), model.getTotalMissCounter(), model.getTotalHitCounter());
         if (ship == null) {
