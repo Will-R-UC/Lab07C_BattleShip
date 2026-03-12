@@ -12,6 +12,8 @@ public class BattleshipModel {
     private int totalMissCounter = 0;
     private int totalHitCounter = 0;
 
+    private final int strikeLossCondition = 3;
+
     private int sunkShipsCounter = 0;
 
     private final Ship[] ships = {
@@ -152,6 +154,10 @@ public class BattleshipModel {
                 break;
             }
         }
+    }
+
+    public boolean gameLoss() {
+        return strikeCounter >= strikeLossCondition;
     }
 
     public int getGridWidth() {

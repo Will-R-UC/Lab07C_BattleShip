@@ -44,14 +44,26 @@ public class BattleshipController {
 
         Ship ship = model.attemptHit(x,y);
         view.updateStats(model.getMissCounter(), model.getStrikeCounter(), model.getTotalMissCounter(), model.getTotalHitCounter());
+
         if (ship == null) {
             button.setDisplayStyle("MISS");
+
+            //check loss
+            if (model.gameLoss()) {
+                int answer = JOptionPane.showConfirmDialog(null, "You Lost :(. Play Another Game of Battleship?", "Play Again?", JOptionPane.YES_NO_OPTION);
+                if(answer == JOptionPane.YES_OPTION) {
+                    reset();
+                } else {
+                    System.exit(0);
+                }
+            }
         } else {
             button.setDisplayStyle("HIT");
             if (ship.isSunk()) {
                 JOptionPane.showMessageDialog(null, "You sunk a " + ship.getName() + "!");
             }
 
+            //check win
             if (model.allShipsSunk()) {
                 int answer = JOptionPane.showConfirmDialog(null, "You Won! Play Another Game of Battleship?", "Play Again?", JOptionPane.YES_NO_OPTION);
                 if(answer == JOptionPane.YES_OPTION) {
@@ -60,7 +72,6 @@ public class BattleshipController {
                     System.exit(0);
                 }
             }
-            //todo: display popup for game loss
         }
     }
 
